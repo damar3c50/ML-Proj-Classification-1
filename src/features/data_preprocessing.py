@@ -1,5 +1,6 @@
 # Library
 import pandas as pd
+from imblearn import FunctionSampler
 
 def missing_value_info(data):
     """ 
@@ -72,3 +73,40 @@ def display_highest_outler_values(data, cols):
         print(data.loc[
             data[col] > upper, col
         ].sort_values(ascending=False).head(10))
+
+
+def drop_outlier(X, y, columns, factor=1.5):
+    """ 
+    Menghapus baris yang terindikasi outlier berdasarkan metode IQR. 
+    
+    X dan y akan menggunakan index yang sama.
+    """
+    mask = pd.Series(True, index=X.index)
+
+    for col in columns:
+        q1 = X[col].quantile(0.25)
+        q3 = X[col].quantile(0.75)
+
+        iqr = q3 - q1
+
+        lower_bound = q1 - (factor * iqr)
+        upper_bound = q3 + (factor * iqr)
+
+        # Pertahankan data yang berada dalam batas IQR
+        mask &= (
+            X[col].between(lower_bound, upper_bound) | X[col].isna()
+        )
+
+        X_clean = X.loc[mask].copy()
+        y_clean = y.loc[mask].copy()
+
+        return X_clean, y_clean
+
+outlier_sampler = FunctionSampler(
+    func=drop_outlier,
+    kw_args={
+        'columns': ['tenure', 'monthly_charges'],
+        'factor': 1.5
+    },
+    validate=False
+)
