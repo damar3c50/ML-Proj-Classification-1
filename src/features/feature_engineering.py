@@ -31,7 +31,7 @@ class ServiceCount(BaseEstimator, TransformerMixin):
     def transform(self, X):
         X = X.copy()
 
-        X['sevice_count'] = (
+        X['service_count'] = (
             X[self.columns] == 'Yes'
         ).sum(axis=1).astype('object')
 
@@ -67,6 +67,7 @@ class PaymentContract(BaseEstimator, TransformerMixin):
 
 class HighMonthlyCharges(BaseEstimator, TransformerMixin):
     def fit(self, X, y=None):
+        self.median = X['monthly_charges'].median()
         return self
 
     def transform(self, X):

@@ -27,7 +27,7 @@ def outlier_per_fitur(data, num_cols):
         lower_bound = Q1 - (1.5 * IQR)
         upper_bound = Q3 + (1.5 * IQR)
         outliers = data[
-            (data[col] < upper_bound) | (data[col] > lower_bound)]
+            (data[col] < lower_bound) | (data[col] > upper_bound)]
 
         results.append({
             'feature':col,
@@ -97,10 +97,10 @@ def drop_outlier(X, y, columns, factor=1.5):
             X[col].between(lower_bound, upper_bound) | X[col].isna()
         )
 
-        X_clean = X.loc[mask].copy()
-        y_clean = y.loc[mask].copy()
+    X_clean = X.loc[mask].copy()
+    y_clean = y.loc[mask].copy()
 
-        return X_clean, y_clean
+    return X_clean, y_clean
 
 outlier_sampler = FunctionSampler(
     func=drop_outlier,
