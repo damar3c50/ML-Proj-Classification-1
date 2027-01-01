@@ -33,13 +33,13 @@ def model_train(X, y, model):
     evaluation = {
         'accuracy': accuracy_score(y, y_train_pred),
         'precision': precision_score(
-            y, y_train_pred, zero_division=0
+            y, y_train_pred, pos_label='Yes', zero_division=0
         ),
         'recall': recall_score(
-            y, y_train_pred, zero_division=0
+            y, y_train_pred, pos_label='Yes', zero_division=0
         ),
         'f1-score': f1_score(
-            y, y_train_pred, zero_division=0
+            y, y_train_pred, pos_label='Yes', zero_division=0
         ),
         'roc-auc': roc_auc_score(y, y_train_proba)
     }

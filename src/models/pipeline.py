@@ -11,6 +11,7 @@ sys.path.append(str(root_dir))
 import pandas as pd
 from sklearn.compose import ColumnTransformer, make_column_selector
 from sklearn.pipeline import Pipeline as SklearnPipeline
+from imblearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.impute import SimpleImputer 
 import src.features.data_preprocessing as dp
