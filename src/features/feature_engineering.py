@@ -33,7 +33,7 @@ class ServiceCount(BaseEstimator, TransformerMixin):
 
         X['service_count'] = (
             X[self.columns] == 'Yes'
-        ).sum(axis=1).astype('object')
+        ).sum(axis=1)
 
         return X
 
@@ -67,7 +67,7 @@ class PaymentContract(BaseEstimator, TransformerMixin):
 
 class HighMonthlyCharges(BaseEstimator, TransformerMixin):
     def fit(self, X, y=None):
-        self.median = X['monthly_charges'].median()
+        self.median_ = X['monthly_charges'].median()
         return self
 
     def transform(self, X):
@@ -76,7 +76,7 @@ class HighMonthlyCharges(BaseEstimator, TransformerMixin):
         X['high_monthly_charges'] = np.where(
             X['monthly_charges'].isna(),
             np.nan,
-            (X['monthly_charges'] > X['monthly_charges'].median()).astype(int)
+            (X['monthly_charges'] > self.median_).astype(int)
         )
 
         return X
@@ -106,6 +106,8 @@ class SplitDatetime(BaseEstimator, TransformerMixin):
         X['signup_month'] = X['signup_date'].dt.month 
         X['signup_day'] = X['signup_date'].dt.day 
         X['signup_dayofweek'] = X['signup_date'].dt.dayofweek
+
+        X = X.drop(columns=['signup_date'])
 
         return X 
 
