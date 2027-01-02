@@ -17,8 +17,8 @@ from sklearn.impute import SimpleImputer
 import src.features.data_preprocessing as dp
 import src.features.feature_engineering as fe
 
-importlib.reload(dp)
-importlib.reload(fe)
+#importlib.reload(dp)
+#importlib.reload(fe)
 
 # Numerical preprocessing
 numeric_pipeline = SklearnPipeline([
