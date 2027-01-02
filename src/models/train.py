@@ -32,7 +32,9 @@ def model_train(X, y, model, model_params=None):
     full_pipeline.fit(X, y)
 
     y_train_pred = full_pipeline.predict(X)
-    y_train_proba = full_pipeline.predict_proba(X)[:, 1]
+
+    positive_index = list(full_pipeline.classes_).index('Yes')
+    y_train_proba = full_pipeline.predict_proba(X)[:, positive_index]
 
     evaluation = {
         'accuracy': accuracy_score(y, y_train_pred),
